@@ -2,10 +2,6 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven-3.10.3'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -16,13 +12,13 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                bat '"C:\\maven\\apache-maven-3.10.3\\bin\\mvn.cmd" clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                bat '"C:\\maven\\apache-maven-3.10.3\\bin\\mvn.cmd" test'
             }
         }
     }
