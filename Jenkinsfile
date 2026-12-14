@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -21,5 +22,16 @@ pipeline {
                 bat '"C:\\maven\\apache-maven-3.10.3\\bin\\mvn.cmd" test'
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat '"C:\\maven\\apache-maven-3.10.3\\bin\\mvn.cmd" sonar:sonar -Dsonar.projectKey=StudentGradeCalculator'
+                }
+            }
+        }
     }
 }
+
+
+
